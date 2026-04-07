@@ -1,0 +1,31 @@
+.hospital-bloque-actual {
+  width: 100%;
+}
+
+.hospital-imagen-box {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.hospital-imagen-box img {
+  display: block;
+  width: 100%;
+  height: 390px;
+  object-fit: cover;
+}
+
+.hospital-turno-actual {
+  width: 100%;
+  min-height: 82px;
+  border-radius: 18px;
+  background: #3466aa;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.2rem;
+  font-weight: 700;
+}

@@ -1,0 +1,81 @@
+.screen-card {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  background: #fff;
+  border-radius: 20px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.screen-card__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  display: grid;
+  place-items: center;
+  color: #7a7a7a;
+  flex-shrink: 0;
+}
+
+.screen-card__content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screen-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.screen-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #1f416d;
+}
+
+.screen-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.screen-card__badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.screen-card__badge--area {
+  background: rgba(31, 65, 109, 0.1);
+  color: #1f416d;
+}
+
+.screen-card__meta {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  color: #6b7280;
+  text-align: left;
+  word-break: break-word;
+}
+
+.screen-card__settings {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #1f8ed8;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}

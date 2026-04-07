@@ -1,0 +1,57 @@
+.clock {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: max-content;
+  margin: 0;
+  gap: clamp(4px, 0.5vw, 8px);
+}
+
+.clock__time {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--color-sidebar, #0f4184);
+  color: #fff;
+  border-radius: 10px;
+  /* El padding también se adapta dinámicamente */
+  padding: clamp(6px, 1vw, 10px) clamp(10px, 1.5vw, 14px);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.2rem, 2.5vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1;
+  white-space: nowrap; /* Evita que la hora se divida en dos líneas */
+}
+
+.clock__icon {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.clock__date {
+  background: #fff;
+  border: 2px solid var(--color-sidebar, #0f4184);
+  border-radius: 10px;
+  padding: clamp(3px, 0.5vw, 6px) clamp(8px, 1.5vw, 14px);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  color: var(--color-sidebar, #0f4184);
+  letter-spacing: 0.5px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (min-width: 1500px) {
+  .clock__time {
+    font-size: clamp(2.2rem, 3vw, 2.7rem);
+    padding: 14px 24px;
+  }
+
+  .clock__date {
+    font-size: clamp(1.8rem, 2vw, 2.6rem);
+    padding: 8px 24px;
+  }
+}

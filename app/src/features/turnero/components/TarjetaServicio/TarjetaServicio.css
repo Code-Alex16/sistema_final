@@ -1,0 +1,58 @@
+.columna-servicios {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 70px;
+  gap: 50px;
+}
+
+.tarjeta-servicio {
+  display: flex;
+  align-items: center;
+  color: white;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  border: 5px solid transparent;
+  transition: transform 0.1s;
+}
+
+.tarjeta-servicio:active {
+  transform: scale(0.98);
+}
+
+.tarjeta-activa {
+  border-color: #ffc107;
+  box-shadow: 0 0 15px rgba(255, 193, 7, 0.8);
+}
+
+
+.tarjeta-textos {
+  flex: 1;
+}
+
+.tarjeta-textos h3 {
+  font-size: 32px;
+  margin-bottom: 5px;
+}
+
+.tarjeta-textos p {
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+.tarjeta-espera {
+  text-align: center;
+  min-width: 80px;
+}
+
+.numero-espera {
+  display: block;
+  font-size: 40px;
+  font-weight: bold;
+}
+
+.texto-espera {
+  font-size: 16px;
+}

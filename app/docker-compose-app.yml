@@ -1,0 +1,31 @@
+services:
+  # =============================================================================
+  # Servicio: PASE-APP (Frontend React/Vite)
+  # =============================================================================
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    image: pase_app:latest
+    container_name: pase-app
+    restart: always
+    expose:
+      - "80"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - network_pase
+    depends_on:
+      api:
+        condition: service_healthy
+
+networks:
+  network_pase:
+    driver: bridge
+    name: network_pase

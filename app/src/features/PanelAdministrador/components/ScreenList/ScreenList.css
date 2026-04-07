@@ -1,0 +1,12 @@
+.screen-list {
+  display: grid;
+  gap: 14px;
+}
+
+.screen-list__empty {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  color: var(--color-muted);
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba de Impresión</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1f416d;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #1f416d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #16325a;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Prueba de Impresión</h1>
+        <p>Esta página te permite probar la impresión de tickets con la impresora Epson TM-T20II.</p>
+        
+        <div class="form-group">
+            <label for="codigo">Código del Turno:</label>
+            <input type="text" id="codigo" placeholder="Ej: ET-001" value="ET-001">
+        </div>
+        
+        <div class="form-group">
+            <label for="fecha">Fecha:</label>
+            <input type="text" id="fecha" placeholder="Ej: 02/04/2026" value="02/04/2026">
+        </div>
+        
+        <div class="form-group">
+            <label for="hora">Hora:</label>
+            <input type="text" id="hora" placeholder="Ej: 15:30:00" value="15:30:00">
+        </div>
+        
+        <button onclick="probarImpresion()">Probar Impresión</button>
+        
+        <div id="resultado" class="result"></div>
+    </div>
+
+    <script>
+        async function probarImpresion() {
+            const codigo = document.getElementById('codigo').value;
+            const fecha = document.getElementById('fecha').value;
+            const hora = document.getElementById('hora').value;
+            
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.style.display = 'block';
+            resultadoDiv.className = 'result info';
+            resultadoDiv.textContent = 'Enviando ticket a la impresora...';
+            
+            try {
+                const response = await fetch('http://localhost:3001/imprimir-turno', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        codigo: codigo,
+                        fecha: fecha,
+                        hora: hora
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultadoDiv.className = 'result success';
+                    resultadoDiv.innerHTML = `<strong>✓ Éxito:</strong> ${data.message}<br><br>
+                    <strong>Ticket enviado:</strong><br>
+                    <pre>TURNO
+${codigo}
+${fecha} - ${hora}</pre>`;
+                } else {
+                    resultadoDiv.className = 'result error';
+                    resultadoDiv.innerHTML = `<strong>✗ Error:</strong> ${data.error}`;
+                }
+            } catch (error) {
+                resultadoDiv.className = 'result error';
+                resultadoDiv.innerHTML = `<strong>✗ Error:</strong> No se pudo conectar al servicio de impresión.<br>
+                Asegúrate de que el servidor esté activo en http://localhost:3001<br><br>
+                <strong>Pasos para solucionarlo:</strong><br>
+                1. Ejecuta <code>Iniciar-Servicio.bat</code><br>
+                2. Espera a que aparezca "Servicio de impresión activo"<br>
+                3. Vuelve a intentar la impresión`;
+            }
+        }
+        
+        // Verificar si el servicio está activo al cargar la página
+        fetch('http://localhost:3001/test')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const resultadoDiv = document.getElementById('resultado');
+                    resultadoDiv.style.display = 'block';
+                    resultadoDiv.className = 'result success';
+                    resultadoDiv.textContent = '✓ Servicio de impresión activo';
+                }
+            })
+            .catch(error => {
+                const resultadoDiv = document.getElementById('resultado');
+                resultadoDiv.style.display = 'block';
+                resultadoDiv.className = 'result error';
+                resultadoDiv.textContent = '✗ Servicio de impresión no activo. Ejecuta Iniciar-Servicio.bat';
+            });
+    </script>
+</body>
+</html>

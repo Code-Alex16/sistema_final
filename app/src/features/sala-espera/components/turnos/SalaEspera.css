@@ -1,0 +1,286 @@
+/* =========================================
+   1. ESTRUCTURA PRINCIPAL (Contenedores)
+   ========================================= */
+
+.turnos-container {
+  padding: 15px;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  background: var(--color-bg);
+}
+
+/* =========================================
+   2. HEADER
+   ========================================= */
+
+.sala-header-wrapper {
+  width: 100%;
+}
+
+/* Evita que los elementos del Header se apilen */
+.sala-header-wrapper>header,
+.sala-header-wrapper>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 20px;
+}
+
+/* =========================================
+   3. LAYOUT DEL CONTENIDO (Izquierda / Derecha)
+   ========================================= */
+
+/* Hacemos que el contenedor principal estire su altura al máximo disponible */
+.content {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  min-height: 0;
+}
+
+/* Panel izquierdo (Video/Alerta y Barra Fija) */
+.left-panel {
+  flex: 2.2;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  height: 100%;
+  min-height: 0;
+}
+
+/* Panel derecho (Lista de turnos) */
+.right-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+/* =========================================
+   4. ELEMENTOS DEL PANEL IZQUIERDO
+   ========================================= */
+
+/* Envoltura del MediaPanel para que ocupe el espacio sin aplastar la barra de abajo */
+.media-wrapper {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  display: flex;
+  border-radius: var(--radius-lg, 20px);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+
+/* Imagen estática (por si no usas el MediaPanel en algún momento) */
+.hospital-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-lg, 20px);
+  box-shadow: var(--shadow-soft);
+  flex: 1;
+  min-height: 0;
+}
+
+/* La barra inferior gigante para el último turno fijo */
+.turno-fijo-barra {
+  width: 100%;
+  min-height: 80px;
+  background: var(--color-sidebar);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
+  letter-spacing: 2px;
+  box-shadow: var(--shadow-soft);
+}
+
+/* =========================================
+   5. ALERTA DE NUEVO LLAMADO (TurnoCard)
+   ========================================= */
+
+.turno-alerta {
+  flex: 1;
+  /* Ocupa exactamente el mismo espacio que el media-wrapper */
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  /* Diseño interno de la tarjeta */
+  border-radius: var(--radius-lg, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-text, #333);
+  text-align: center;
+  background: white;
+  border: 5px solid var(--color-sidebar, #1f416d);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+  animation: aparecer 0.3s ease;
+}
+
+/* Textos dentro de la alerta */
+.turno-alerta h2,
+.nuevo-llamado {
+  font-size: clamp(20px, 4vw, 50px);
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+  color: var(--color-red, #e53935);
+  font-weight: bold;
+}
+
+.turno-alerta .codigo-turno {
+  font-size: clamp(45px, 8vw, 100px);
+  /* Muy grande para que se vea de lejos */
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--color-sidebar-dark, #173557);
+  line-height: 1;
+  margin: 10px 0;
+}
+
+.turno-alerta p,
+.turno-alerta .mensaje,
+.turno-alerta .destino {
+  font-size: clamp(18px, 2vw, 35px);
+  font-weight: bold;
+  color: var(--color-sidebar, #1f416d);
+  margin: 15px 0;
+}
+
+.turno-alerta .triaje {
+  font-size: clamp(18px, 2vw, 35px);
+  font-weight: 700;
+  margin-top: 10px;
+  background: #f0f4f8;
+  color: var(--color-sidebar, #1f416d);
+  padding: 10px 30px;
+  border-radius: 12px;
+  text-transform: uppercase;
+}
+
+/* Colores del borde según el triaje */
+.triaje-1 {
+  border-color: var(--color-red, #e53935);
+}
+
+.triaje-2 {
+  border-color: var(--color-orange, #f39c12);
+}
+
+.triaje-3 {
+  border-color: var(--color-yellow, #f4c430);
+}
+
+.triaje-4 {
+  border-color: var(--color-green, #27ae60);
+}
+
+.triaje-5 {
+  border-color: var(--color-blue, #0f63c9);
+}
+
+/* Animación de entrada de la tarjeta de alerta */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   6. RESPONSIVE (Móviles y Tablets)
+   ========================================= */
+
+@media (max-width: 768px) {
+  .content {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .left-panel {
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+  }
+  
+  .media-wrapper {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg, 20px);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+  }
+
+  .right-panel {
+    min-width: 100%;
+  }
+}
+
+@media (min-width: 1500px) {
+
+  /* 1. Hacemos la barra azul del último turno mucho más imponente */
+  .turno-fijo-barra {
+    min-height: 200px;
+    /* Antes estaba en 100px. Ahora dominará la parte inferior */
+    font-size: clamp(6rem, 8vw, 10rem);
+    /* El texto será masivo */
+    letter-spacing: 5px;
+    /* Un poco más de espacio entre letras para legibilidad */
+  }
+
+  .hospital-img {
+    max-height: 60vh;
+    /* Asegura que la imagen no ocupe más del 60% de la altura de la pantalla */
+  }
+
+  /* 3. Aprovechamos para darle un poco más de impacto al texto de "TURNOS" */
+  .titulo-turnos {
+    font-size: clamp(45px, 5vw, 65px);
+    padding: 15px;
+  }
+
+  .turno-alerta .triaje {
+    font-size: clamp(20px, 4vw, 45px);
+  }
+
+  .turno-alerta h2,
+  .nuevo-llamado {
+    font-size: clamp(20px, 4vw, 50px);
+  }
+
+  .turno-alerta .codigo-turno {
+    font-size: clamp(60px, 12vw, 150px);
+    font-weight: 800;
+  }
+
+  .turno-alerta p,
+  .turno-alerta .mensaje,
+  .turno-alerta .destino {
+    font-size: clamp(25px, 5vw, 60px);
+  }
+}

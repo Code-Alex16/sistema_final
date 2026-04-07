@@ -1,0 +1,11 @@
+Resumen del Problema
+El contenido se desplazaba hacia el fondo de la pantalla debido a un conflicto de Flexbox y alturas absolutas. Las vistas secundarias estaban utilizando height: 100vh (el 100% de la ventana completa), lo que causaba que el tamaño total excediera la pantalla cuando se sumaba a los menús de navegación. Al sobrar espacio virtual y no tener una regla estricta de alineación, Flexbox terminaba empujando o desbordando los elementos hacia la parte inferior.
+
+Resumen de la Solución
+Corrección de altura: Se reemplazó height: 100vh por height: 100% en las clases de las páginas (Panel, Perfil, Sync) para que respeten los límites de su contenedor padre en lugar de medir toda la pantalla.
+
+Anclaje superior: Se aplicó explícitamente justify-content: flex-start a los contenedores principales de cada vista para obligar al contenido a apilarse desde la parte superior.
+
+Manejo de scroll: Se preparó la estructura para que el scroll vertical (overflow-y: auto) lo controle un único contenedor central.
+
+Nota: problema aun a revisar div : layout-admin

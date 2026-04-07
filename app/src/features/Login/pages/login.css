@@ -1,0 +1,171 @@
+.login-page {
+  min-height: 100vh;
+  background: url("/img/fondo.jpg") no-repeat center center / cover;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-page__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(232, 238, 244, 0.164);
+}
+
+.login-container {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 48px;
+  padding: 36px 56px;
+}
+
+.login-brand {
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 78vh;
+}
+
+.login-logo {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-copy {
+  margin-top: auto;
+  margin-bottom: 80px;
+}
+
+.login-copy h1 {
+  margin: 0 0 12px;
+  font-size: clamp(3.5rem, 6vw, 5.4rem);
+  line-height: 0.95;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+}
+
+.login-copy p {
+  margin: 0;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  font-weight: 500;
+  color: #eef4fb;
+}
+
+.login-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 22px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.14);
+  padding: 34px 34px 28px;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  color: #111111;
+  font-size: 2.3rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 0 0 22px;
+  color: #4b5563;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  border: 1.5px solid #cdd5df;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 0 14px;
+  margin-bottom: 16px;
+}
+
+.input-group span {
+  display: inline-flex;
+  color: #1f416d;
+}
+
+.input-group input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #111111;
+  font-size: 1.15rem;
+}
+
+.input-group input::placeholder {
+  color: #6b7280;
+}
+
+.btn {
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  background: #1f416d;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background: #173557;
+  transform: translateY(-1px);
+}
+
+.card small {
+  display: block;
+  margin-top: 18px;
+  text-align: center;
+  color: #52606d;
+  font-size: 1rem;
+}
+
+@media (max-width: 980px) {
+  .login-container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 28px 20px 36px;
+  }
+
+  .login-brand {
+    min-height: auto;
+    align-items: center;
+    text-align: center;
+  }
+
+  .login-copy {
+    margin: 20px 0 0;
+  }
+
+  .login-logo {
+    width: 220px;
+  }
+
+  .card {
+    max-width: 480px;
+  }
+}

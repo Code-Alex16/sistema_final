@@ -1,0 +1,227 @@
+.screen-config {
+  display: grid;
+  gap: 22px;
+}
+
+.screen-config__top {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.screen-config__title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.screen-config__title-wrap h1 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+}
+
+.screen-config__title-input {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: clamp(1.5rem, 3vw, 2.6rem);
+  font-weight: 900;
+  min-width: min(100%, 420px);
+}
+
+.screen-config__edit-btn,
+.screen-config__back-btn,
+.screen-config__action-btn {
+  border: 0;
+  border-radius: 12px;
+}
+
+.screen-config__edit-btn {
+  width: 44px;
+  height: 44px;
+  background: #1f8ed8;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.screen-config__back-btn {
+  padding: 12px 18px;
+  background: white;
+  border: 1px solid var(--color-border);
+  font-weight: 700;
+}
+
+.screen-config__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 360px;
+  gap: 20px;
+  align-items: start;
+}
+
+.screen-config__form-card,
+.screen-config__side > * {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.screen-config__form-card {
+  padding: 24px;
+}
+
+.screen-config__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.screen-config__field {
+  display: block;
+}
+
+.screen-config__field--full {
+  grid-column: 1 / -1;
+}
+
+.screen-config__field span {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.screen-config__field input,
+.screen-config__field select {
+  width: 100%;
+  height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #fff;
+  padding: 0 14px;
+  outline: none;
+}
+
+.screen-config__field input:focus,
+.screen-config__field select:focus,
+.screen-config__title-input:focus {
+  border-color: var(--color-sidebar);
+  box-shadow: 0 0 0 4px rgba(31, 65, 109, 0.12);
+}
+
+.screen-config__actions {
+  margin-top: 28px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.screen-config__action-btn {
+  min-width: 160px;
+  padding: 14px 18px;
+  background: var(--color-sidebar);
+  color: white;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.screen-config__media-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.screen-config__media-item {
+  border: 1px solid #d8dee8;
+  border-radius: 16px;
+  background: #f8fafc;
+  padding: 14px;
+}
+
+.screen-config__media-item-grid {
+  display: grid;
+  grid-template-columns: 160px 1fr 180px 48px;
+  gap: 10px;
+  align-items: center;
+}
+
+.screen-config__media-hint {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.screen-config__media-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px dashed #2563eb;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.screen-config__media-remove {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #b91c1c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.screen-config__media-remove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.screen-config__media-placeholder {
+  min-height: 42px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.screen-config__side {
+  display: grid;
+  gap: 18px;
+}
+
+@media (max-width: 1100px) {
+  .screen-config__layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .screen-config__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .screen-config__field--full {
+    grid-column: auto;
+  }
+}

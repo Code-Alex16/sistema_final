@@ -1,0 +1,45 @@
+{
+  "apiHost": "",
+  "apiBase": "/api/v1",
+  "apiHostWs": "api-pase.hep.gob.ec",
+  "hostWs": "172.20.33.190",
+  "unicodigo": "48800",
+  "nombreHospital": "Hospital de Especialidades Portoviejo",
+  "media": {
+    "baseUrl": "https://api-pase.hep.gob.ec",
+    "embedBase": "https://api-pase.hep.gob.ec/streaming/streams/embed.php"
+  },
+  "endpoints": {
+    "auth": {
+      "login": "/auth/login-personal"
+    },
+    "screens": {
+      "list": "/screens",
+      "byCode": "/screens/{codigo}",
+      "heartbeat": "/screens/{codigo}/heartbeat"
+    },
+    "stream": {
+      "config": "/stream/config",
+      "playlist": "/stream/playlist"
+    },
+    "sync": {
+      "status": "/sync",
+      "video": "/sync/video",
+      "playlist": "/sync/playlist",
+      "off": "/sync/off"
+    },
+    "calls": {
+      "create": "/calls",
+      "byArea": "/calls/area/{area_codigo}"
+    },
+    "turns": {
+      "call": "/turns/{id}/call",
+      "emergency": "/turns/daily/emergency",
+      "callById": "/turns/daily/emergency/{id}/call",
+      "callByCode": "/turns/daily/emergency/code/{codigo}/call",
+      "board": "/turns/area/{area}/board",
+      "stream": "/turns/area/{area}/stream",
+      "updateStatus": "/turns/{id}/status"
+    }
+  }
+}

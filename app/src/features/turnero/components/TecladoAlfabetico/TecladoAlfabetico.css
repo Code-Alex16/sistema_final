@@ -1,0 +1,110 @@
+.teclado-alfa-contenido {
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 800px;
+  max-width: 95vw;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: aparecer 0.3s ease-out;
+}
+
+.teclado-alfa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.teclado-alfa-header h2 {
+  color: #1a498b;
+  font-size: 32px;
+  margin: 0;
+  font-weight: 700;
+  font-family: 'Barlow Condensed', sans-serif;
+}
+
+.btn-cerrar-x {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1a498b;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.teclado-alfa-input {
+  width: 100%;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 40px;
+  text-align: center;
+  padding: 10px;
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  background-color: white;
+  letter-spacing: 5px;
+  outline: none;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.teclado-alfa-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tecla-alfa-btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a498b;
+  background-color: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 15px 0;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #cbd5e1;
+  transition: transform 0.1s;
+}
+
+.tecla-alfa-btn:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.btn-alfa-borrar {
+  font-size: 20px;
+}
+
+.btn-alfa-guion {
+  background-color: #fff3cd;
+}
+
+.teclado-alfa-footer {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn-alfa-volver {
+  font-family: 'Barlow Condensed', sans-serif;
+  background-color: #68d361;
+  border: 2px solid #4caf50;
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  padding: 10px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #4caf50;
+  transition: transform 0.1s;
+}
+
+.btn-alfa-volver:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}

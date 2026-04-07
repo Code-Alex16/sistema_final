@@ -1,0 +1,70 @@
+.teclado-contenedor {
+  width: 100%;
+}
+
+.teclado-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 10px; 
+  margin-bottom: 20px;
+}
+
+.tecla-btn {
+  height: 60px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: #1a498b;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 15px;
+  cursor: pointer;
+  padding: center;
+  box-shadow: 0 4px 0 #cbd5e1; 
+  transition: transform 0.1s;
+}
+
+.tecla-btn:active {
+  transform: translateY(4px); 
+  box-shadow: none; 
+}
+
+.tecla-borrar {
+  font-size: 28px;
+  background-color: white;
+  color: #1a498b;
+}
+
+.tecla-abc {
+  background-color: #e2e8f0;
+}
+
+@media (max-width: 1024px) {
+  .tecla-btn {
+    font-size: 26px;
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .tecla-btn {
+    font-size: 22px;
+    padding: 8px 0;
+  }
+
+  .teclado-grid {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tecla-btn {
+    font-size: 18px;
+    padding: 6px 0;
+  }
+
+  .teclado-grid {
+    gap: 6px;
+  }
+}

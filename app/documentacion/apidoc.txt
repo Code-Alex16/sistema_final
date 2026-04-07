@@ -1,0 +1,318 @@
+1311947079
+1. Autenticación
+1.1 Login
+Endpoint
+POST /auth/login
+Auth
+No requiere token.
+Body JSON
+{
+  "username": "admin",
+  "password": "123456"
+}
+cURL
+curl -X POST "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/auth/login" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"username\":\"admin\",\"password\":\"123456\"}"
+Respuesta esperada
+{
+  "ok": true,
+  "token": "JWT_AQUI",
+  "user": {
+    "id": 1,
+    "username": "admin",
+    "nombre_completo": "Administrador General",
+    "rol": "admin"
+  }
+}
+ 
+2. Pantallas
+2.1 Listar pantallas
+Endpoint
+GET /screens
+Auth
+Sí, Bearer JWT.
+Parámetros
+No lleva.
+cURL
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/screens" ^
+  -H "Authorization: Bearer TU_TOKEN"
+Respuesta
+Devuelve todas las pantallas con:
+•	codigo 
+•	nombre 
+•	ubicacion 
+•	volumen 
+•	tipo_pantalla 
+•	area_codigo 
+•	mostrar_streaming 
+•	mostrar_llamados 
+•	ultima_conexion 
+•	online 
+•	canal
+ 
+2.2 Ver una pantalla por código
+Endpoint
+GET /screens/{codigo}
+Auth
+Sí.
+Parámetro de ruta
+•	codigo → ejemplo TRIAGE-01 
+cURL
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/screens/TRIAGE-01" ^
+  -H "Authorization: Bearer TU_TOKEN"
+Respuesta
+Devuelve el detalle de la pantalla y su canal.
+ 
+2.3 Heartbeat de pantalla
+Endpoint
+POST /screens/{codigo}/heartbeat
+Auth
+No requiere JWT en la versión que armamos.
+Parámetro de ruta
+•	codigo → ejemplo TRIAGE-01 
+cURL
+curl -X POST "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/screens/TRIAGE-01/heartbeat"
+Respuesta
+{
+  "ok": true,
+  "codigo": "TRIAGE-01",
+  "actualizado": true
+}
+________________________________________
+3. Streaming
+3.1 Configuración de streaming por pantalla
+Endpoint
+GET /stream/config
+Auth
+No requiere JWT.
+Query params
+•	codigo → código de pantalla 
+Ejemplo
+/stream/config?codigo=TRIAGE-01
+cURL
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/stream/config?codigo=TRIAGE-01"
+Respuesta
+Incluye:
+•	pantalla 
+•	canal 
+•	sync 
+________________________________________
+3.2 Playlist por pantalla
+Endpoint
+GET /stream/playlist
+Auth
+No requiere JWT.
+Query params
+Puedes usar uno de estos:
+•	codigo → ejemplo TRIAGE-01 
+•	canal → ejemplo emergencia-triage 
+Ejemplo por pantalla
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/stream/playlist?codigo=TRIAGE-01"
+Ejemplo por canal
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/stream/playlist?canal=emergencia-triage"
+Respuesta posible en modo normal
+{
+  "ok": true,
+  "modo": "normal",
+  "programacion": {
+    "id_programacion": 2,
+    "nombre": "Programación Emergencia Base"
+  },
+  "playlist": [
+    {
+      "id_video": 3,
+      "titulo": "Video Emergencia 1",
+      "archivo": "/streaming/media/videos/video3.mp4",
+      "orden": 1
+    }
+  ],
+  "volumen": 5
+}
+Respuesta posible en modo sync
+{
+  "ok": true,
+  "modo": "sync",
+  "tipo": "video",
+  "titulo": "VIDEO MSP",
+  "archivo": "/streaming/media/videos/video9.mp4",
+  "payload": {
+    "modo": "sync_video",
+    "tipo": "video",
+    "titulo": "VIDEO MSP",
+    "archivo": "/streaming/media/videos/video9.mp4",
+    "volumen": 20
+  },
+  "volumen": 20
+}
+________________________________________
+4. Sincronización global
+4.1 Ver sincronización actual
+Endpoint
+GET /sync
+Auth
+Sí.
+cURL
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/sync" ^
+  -H "Authorization: Bearer TU_TOKEN"
+Respuesta
+Devuelve la fila actual de control_sincronizacion_global.
+________________________________________
+4.2 Activar sync por video
+Endpoint
+POST /sync/video
+Auth
+Sí.
+Body JSON
+{
+  "id_video": 9,
+  "volumen": 20
+}
+Parámetros
+•	id_video → requerido 
+•	volumen → opcional, 0 a 100 
+cURL
+curl -X POST "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/sync/video" ^
+  -H "Authorization: Bearer TU_TOKEN" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"id_video\":9,\"volumen\":20}"
+Respuesta
+{
+  "ok": true,
+  "message": "Sincronización por video activada"
+}
+________________________________________
+4.3 Activar sync por playlist
+Endpoint
+POST /sync/playlist
+Auth
+Sí.
+Body JSON
+{
+  "volumen": 15,
+  "items": [
+    { "id_video": 3, "orden": 1 },
+    { "id_video": 4, "orden": 2 },
+    { "id_video": 1, "orden": 3 }
+  ]
+}
+Parámetros
+•	volumen → opcional 
+•	items → requerido, arreglo de videos 
+o	id_video 
+o	orden 
+cURL
+curl -X POST "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/sync/playlist" ^
+  -H "Authorization: Bearer TU_TOKEN" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"volumen\":15,\"items\":[{\"id_video\":3,\"orden\":1},{\"id_video\":4,\"orden\":2},{\"id_video\":1,\"orden\":3}]}"
+Respuesta
+{
+  "ok": true,
+  "message": "Sincronización por playlist activada"
+}
+________________________________________
+4.4 Desactivar sincronización
+Endpoint
+POST /sync/off
+Auth
+Sí.
+Body
+No necesita.
+cURL
+curl -X POST "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/sync/off" ^
+  -H "Authorization: Bearer TU_TOKEN"
+Respuesta
+{
+  "ok": true,
+  "message": "Sincronización desactivada"
+}
+________________________________________
+5. Llamados de pacientes
+5.1 Crear llamado
+Endpoint
+POST /calls
+Auth
+Sí.
+Body JSON
+{
+  "turno_codigo": "T-105",
+  "paciente_nombre": "JUAN PEREZ",
+  "doctor_nombre": "Dr. Garcia",
+  "modulo_nombre": "CONSULTORIO 3",
+  "area_codigo": "triage",
+  "prioridad": "amarillo"
+}
+Parámetros
+•	turno_codigo → requerido 
+•	area_codigo → requerido 
+•	paciente_nombre → opcional 
+•	doctor_nombre → opcional 
+•	modulo_nombre → opcional 
+•	prioridad → opcional 
+cURL
+curl -X POST "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/calls" ^
+  -H "Authorization: Bearer TU_TOKEN" ^
+  -H "Content-Type: application/json" ^
+  -d "{\"turno_codigo\":\"T-105\",\"paciente_nombre\":\"JUAN PEREZ\",\"doctor_nombre\":\"Dr. Garcia\",\"modulo_nombre\":\"CONSULTORIO 3\",\"area_codigo\":\"triage\",\"prioridad\":\"amarillo\"}"
+Respuesta
+{
+  "ok": true,
+  "message": "Llamado registrado",
+  "id_llamado": 1
+}
+________________________________________
+5.2 Listar llamados por área
+Endpoint
+GET /calls/area/{area_codigo}
+Auth
+Sí.
+Parámetro de ruta
+•	area_codigo → ejemplo triage 
+cURL
+curl -X GET "http://localhost:8080/streaming/backend_api/public/index.php/api/v1/calls/area/triage" ^
+  -H "Authorization: Bearer TU_TOKEN"
+Respuesta
+Devuelve hasta 50 llamados recientes del área.
+________________________________________
+6. Resumen rápido de endpoints
+POST   /auth/login
+GET    /screens
+GET    /screens/{codigo}
+POST   /screens/{codigo}/heartbeat
+GET    /stream/config?codigo=TRIAGE-01
+GET    /stream/playlist?codigo=TRIAGE-01
+GET    /stream/playlist?canal=emergencia-triage
+GET    /sync
+POST   /sync/video
+POST   /sync/playlist
+POST   /sync/off
+POST   /calls
+GET    /calls/area/{area_codigo}
+________________________________________
+7. Parámetros importantes por recurso
+Pantallas
+•	codigo 
+•	nombre 
+•	ubicacion 
+•	volumen 
+•	tipo_pantalla 
+•	area_codigo 
+•	mostrar_streaming 
+•	mostrar_llamados 
+Streaming
+•	codigo 
+•	canal 
+Sync
+•	id_video 
+•	volumen 
+•	items[].id_video 
+•	items[].orden 
+Calls
+•	turno_codigo 
+•	paciente_nombre 
+•	doctor_nombre 
+•	modulo_nombre 
+•	area_codigo 
+•	prioridad
+
